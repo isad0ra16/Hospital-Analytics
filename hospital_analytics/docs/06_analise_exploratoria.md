@@ -7,7 +7,7 @@ procedimentos, com que desfechos e a que custo. As análises são **descritivas*
 grupos é apresentada como causal ou como medida da qualidade do cuidado.
 
 Relatório completo e reproduzível: [`reports/analysis/analysis.md`](../reports/analysis/analysis.md),
-gerado por `hospital-analytics analysis` a partir da camada tratada, com SQL em `sql/analysis/` e
+gerado por `hospital-analytics analysis` a partir da camada tratada, com SQL em `src/hospital_analytics/sql/analysis/` e
 gráficos em `reports/analysis/figures/`.
 
 ## Convenções

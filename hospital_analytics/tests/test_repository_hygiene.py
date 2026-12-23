@@ -13,7 +13,8 @@ from hospital_analytics.config import project_root
 ROOT = project_root()
 
 pytestmark = pytest.mark.skipif(
-    shutil.which("git") is None or not (ROOT / ".git").exists(),
+    shutil.which("git") is None
+    or not any((parent / ".git").exists() for parent in (ROOT, *ROOT.parents)),
     reason="requires a git checkout",
 )
 
@@ -45,6 +46,9 @@ def is_ignored(relative_path: str) -> bool:
         "data/reference/incoming/Estabelecimento.def",
         "data/reference/sigtap_procedimento.parquet",
         "data/powerbi/fato_registro_aih.csv",
+        "reports/audit/audit_rdrj2401.json",
+        "reports/analysis/analysis.json",
+        "reports/reference/diagnostico_referencias.json",
         "data/powerbi/dim_estabelecimento.csv",
         "outra_pasta/RDRJ2401.dbc",
         "powerbi/HospitalAnalytics.pbix",
@@ -73,7 +77,8 @@ def test_sensitive_or_bulky_paths_are_ignored(path):
         "pyproject.toml",
         "uv.lock",
         "src/hospital_analytics/config.py",
-        "sql/.gitkeep",
+        "src/hospital_analytics/sql/audit/repeated_aih.sql",
+        "reports/powerbi/medidas_referencia.json",
         "powerbi/HospitalAnalytics.pbip",
         "powerbi/HospitalAnalytics.SemanticModel/.pbi/editorSettings.json",
         "powerbi/HospitalAnalytics.SemanticModel/definition/model.tmdl",

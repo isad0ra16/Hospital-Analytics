@@ -12,10 +12,11 @@ import pytest
 from hospital_analytics.config import project_root
 
 ROOT = project_root()
+REPO = ROOT.parent
 DOCS = sorted(
     p
-    for p in [ROOT / "README.md", *ROOT.glob("data/*.md"), *ROOT.glob("docs/**/*.md"),
-              *ROOT.glob("reports/**/*.md")]
+    for p in [REPO / "README.md", ROOT / "README.md", *REPO.glob("assets/**/*.md"),
+              *ROOT.glob("data/*.md"), *ROOT.glob("docs/**/*.md"), *ROOT.glob("reports/**/*.md")]
     if p.is_file()
 )  # fmt: skip
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
@@ -39,8 +40,12 @@ def links(path: Path) -> list[str]:
 
 
 def test_documentation_files_are_found():
-    names = {p.relative_to(ROOT).as_posix() for p in DOCS}
-    assert {"README.md", "docs/01_fontes_de_dados.md", "docs/08_limitacoes.md"} <= names
+    assert {
+        REPO / "README.md",
+        ROOT / "README.md",
+        ROOT / "docs/01_fontes_de_dados.md",
+        ROOT / "docs/08_limitacoes.md",
+    } <= set(DOCS)
 
 
 @pytest.mark.parametrize("path", DOCS, ids=lambda p: p.relative_to(ROOT).as_posix())

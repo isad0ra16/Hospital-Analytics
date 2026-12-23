@@ -75,7 +75,7 @@ origem também está registrado (`tab_cnes`, `tab_sih`). Tamanhos e hashes compl
 | TabWin `.DEF` | para cada campo do RD, tabela de conversão e posição inicial | CP1252 | `RD2008.DEF` |
 
 O diagnóstico somente leitura das referências (`hospital-analytics reference-diagnose`) gera
-[`reports/reference/diagnostico_referencias.json`](../reports/reference/diagnostico_referencias.json):
+`reports/reference/diagnostico_referencias.json` (saída local regenerável):
 estrutura, colunas reais, qualidade das chaves e cobertura frente às dimensões.
 
 ## Recuperação dos dados

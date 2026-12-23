@@ -3,11 +3,16 @@
 # from the official DATASUS source. Allow-list approach: ignore everything,
 # then re-include only directory placeholders and documentation.
 # ---------------------------------------------------------------------------
-data/**
-!data/**/
-!data/**/.gitkeep
-!data/README.md
-!data/MANIFEST.json
+/hospital_analytics/data/**
+!/hospital_analytics/data/**/
+!/hospital_analytics/data/**/.gitkeep
+!/hospital_analytics/data/README.md
+!/hospital_analytics/data/MANIFEST.json
+/data/**
+
+# Local machine-readable reports are reproducible; preserve the validated dashboard values.
+/hospital_analytics/reports/**/*.json
+!/hospital_analytics/reports/powerbi/medidas_referencia.json
 
 # Raw/large data formats anywhere in the repository (defense in depth)
 *.dbc
@@ -18,6 +23,8 @@ data/**
 *.zip
 *.duckdb
 *.duckdb.wal
+*.csv
+*.abf
 
 # Power BI: files with imported data and local caches (the PBIP project itself is versioned)
 *.pbix

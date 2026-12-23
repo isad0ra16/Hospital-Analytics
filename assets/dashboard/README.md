@@ -17,7 +17,7 @@ Power BI Desktop. Nenhuma imagem simulada ou de versão antiga deve ser colocada
 1. Abra a versão final do relatório no Power BI Desktop, com os dados atualizados e **sem filtros ou
    segmentações aplicados**, para que os cartões mostrem a base completa.
 2. Antes de capturar, confira os cartões da página 1 com
-   [`reports/powerbi/medidas_referencia.json`](../../reports/powerbi/medidas_referencia.json): 73.046
+   [`reports/powerbi/medidas_referencia.json`](../../hospital_analytics/reports/powerbi/medidas_referencia.json): 73.046
    registros, 72.990 AIHs distintas, R$ 125.440.636,13, R$ 1.717,28, 6,12 dias e 6,39%.
 3. Exporte cada página em PNG na resolução da página (1280×720) ou maior, mantendo a proporção 16:9.
    Uma opção é **Arquivo → Exportar → Exportar para PDF** e converter cada página em PNG; outra é a

@@ -1,5 +1,8 @@
+from pathlib import Path
+
 import pytest
 
+import hospital_analytics
 from hospital_analytics.sql import SQL_DIR, connect, query, read_sql
 
 
@@ -22,3 +25,16 @@ def test_views_and_parameters(sih_layers):
     ident5 = query(con, "indicators/proc_group_value_share", ident="5")
     assert sum(r["records"] for r in all_rows) == 11
     assert sum(r["records"] for r in ident5) == 1
+
+
+def test_sql_ships_with_package():
+    package = Path(hospital_analytics.__file__).resolve().parent
+    assert SQL_DIR == package / "sql"
+    assert {path.parent.name for path in SQL_DIR.rglob("*.sql")} == {
+        "analysis",
+        "audit",
+        "indicators",
+        "powerbi",
+    }
+    assert len(list(SQL_DIR.rglob("*.sql"))) == 30
+    assert not (package.parents[1] / "sql").exists()

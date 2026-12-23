@@ -12,7 +12,7 @@ Código: `audit.py`, `indicators.py`, `powerbi.py`, `validate.py` · Comandos: `
 ## Qualidade dos dados (auditoria)
 
 Auditoria somente leitura; números completos em
-[`reports/audit/audit_rdrj2401.md`](../reports/audit/audit_rdrj2401.md) (SQL em `sql/audit/`). Nenhum
+[`reports/audit/audit_rdrj2401.md`](../reports/audit/audit_rdrj2401.md) (SQL em `src/hospital_analytics/sql/audit/`). Nenhum
 registro foi removido ou corrigido.
 
 | Dimensão | Resultado |

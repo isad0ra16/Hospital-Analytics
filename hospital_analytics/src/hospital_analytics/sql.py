@@ -1,4 +1,6 @@
-"""Versioned SQL (DuckDB): load ``sql/<group>/<name>.sql`` and run it against the data layers.
+"""Versioned SQL (DuckDB): load queries shipped inside the Python package.
+
+The SQL resources travel with the installed package, independently of the checkout.
 
 Views registered on every connection:
 
@@ -15,13 +17,11 @@ from typing import Any
 
 import duckdb
 
-from hospital_analytics.config import project_root
-
-SQL_DIR = project_root() / "sql"
+SQL_DIR = Path(__file__).resolve().parent / "sql"
 
 
 def read_sql(name: str) -> str:
-    """Return the text of ``sql/<name>.sql`` (``name`` like ``"audit/discharge_year"``)."""
+    """Return the text of the packaged ``sql/<name>.sql`` (``name`` like ``"audit/discharge_year"``)."""
     path = SQL_DIR / f"{name}.sql"
     if not path.is_file():
         raise FileNotFoundError(f"SQL file not found: {path}")

@@ -5,7 +5,7 @@
 Transformar a camada tratada num modelo dimensional para o Power BI que (1) não confunda unidades de
 análise, (2) traga nomes oficiais no lugar de códigos e (3) preserve a tabela fato byte a byte.
 
-Código: `powerbi.py`, `enrichment.py`, `reference.py`, SQL em `sql/powerbi/` · Comando: `hospital-analytics powerbi`
+Código: `powerbi.py`, `enrichment.py`, `reference.py`, SQL em `src/hospital_analytics/sql/powerbi/` · Comando: `hospital-analytics powerbi`
 · Anexos gerados: [`dicionario_campos.md`](powerbi/dicionario_campos.md),
 [`consultas_power_query.pq`](powerbi/consultas_power_query.pq), [`medidas.dax`](powerbi/medidas.dax)
 · Decisões: D-028 a D-038.

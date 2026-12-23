@@ -75,7 +75,7 @@ está em `src/hospital_analytics/pbip_contract.py`.
 5. Revise cada página. Ajustes visuais feitos no Power BI Desktop ficam nos arquivos de `powerbi/` e
    **não devem ser regenerados**: `hospital-analytics pbip` recusa sobrescrever arquivos alterados à
    mão e só o faz com `--force`, que descarta esses ajustes.
-6. Exporte as capturas das seis páginas para [`assets/dashboard/`](../assets/dashboard/), com os nomes
+6. Exporte as capturas das seis páginas para [`assets/dashboard/`](../../assets/dashboard/), com os nomes
    indicados no README daquela pasta.
 
 Se o Desktop recusar o relatório (por exemplo, por uma versão de esquema mais nova que a instalada), o
